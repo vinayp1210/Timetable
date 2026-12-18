@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="tg-page-title mb-1">Academic Settings &amp; Period Generator</h1>
+    <p class="text-muted mb-0">Configure academic year, working hours, breaks, and automatically generate timetable periods.</p>
+</div>
+
+<div id="settingsAlert" class="alert d-none" role="alert"></div>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-5">
+        <div class="tg-card p-4">
+            <h2 class="h5 fw-semibold mb-3">Institutional Scheduling Rules</h2>
+            <form id="settingsForm">
+                <div class="mb-2">
+                    <label class="form-label small fw-medium">Academic Year</label>
+                    <input type="text" class="form-control" id="setYear" value="2026-2027" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-medium">Semester Type</label>
+                    <select class="form-select" id="setSemester">
+                        <option value="odd">Odd</option>
+                        <option value="even">Even</option>
+                        <option value="summer">Summer</option>
+                    </select>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-medium">Start Time</label>
+                        <input type="time" class="form-control" id="setStart" value="09:00" required>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-medium">End Time</label>
+                        <input type="time" class="form-control" id="setEnd" value="16:00" required>
+                    </div>
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-4">
+                        <label class="form-label small fw-medium">Period (min)</label>
+                        <input type="number" class="form-control" id="setPeriodMin" value="60" min="20" max="180" required>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label small fw-medium">Break After</label>
+                        <input type="number" class="form-control" id="setBreakAfter" value="3" min="0" max="8">
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label small fw-medium">Break (min)</label>
+                        <input type="number" class="form-control" id="setBreakMin" value="30" min="0" max="120">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-medium">Max Consecutive Periods</label>
+                    <input type="number" class="form-control" id="setMaxConsec" value="3" min="1" max="8">
+                </div>
+                <button type="submit" class="btn btn-primary tg-btn-primary w-100">Save &amp; Generate Periods</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-12 col-lg-7">
+        <div class="tg-card p-4">
+            <h2 class="h5 fw-semibold mb-3">Generated Time Slots</h2>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Period</th><th>Label</th><th>Start</th><th>End</th><th>Type</th></tr></thead>
+                    <tbody id="timeSlotsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_settings.js') }}"></script>
+{% endblock %}

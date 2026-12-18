@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}TimeTable Genie — Academic Scheduling Platform{% endblock %}
+
+{% block content %}
+<section class="tg-hero py-4 py-md-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+            <div class="tg-card p-4 p-md-5 mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-8">
+                        <span class="badge tg-soft-badge mb-3">
+                            <i class="bi bi-stars me-1"></i>Stage 1: Initial Setup
+                        </span>
+                        <h1 class="tg-page-title mb-3">Welcome to TimeTable Genie</h1>
+                        <p class="tg-lead mb-0">
+                            Automated academic timetable scheduling powered by Flask, Bootstrap 5,
+                            Supabase PostgreSQL, and Google OR-Tools CP-SAT. Select a workspace below
+                            to explore the responsive Admin and Teacher interfaces.
+                        </p>
+                    </div>
+                    <div class="col-12 col-lg-4 text-lg-end">
+                        <div class="d-inline-flex flex-column align-items-lg-end gap-2">
+                            <span class="small text-muted">System Status</span>
+                            <span class="badge bg-success-subtle text-success-emphasis px-3 py-2">
+                                <i class="bi bi-check-circle-fill me-1"></i>Flask Server Ready
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                    <div class="tg-card h-100 p-4 d-flex flex-column">
+                        <div class="tg-icon-box mb-3">
+                            <i class="bi bi-shield-check fs-4"></i>
+                        </div>
+                        <h2 class="h4 fw-semibold mb-2">Admin Panel</h2>
+                        <p class="text-muted mb-4 flex-grow-1">
+                            Manage departments, courses, faculty, rooms, constraints, and run the
+                            OR-Tools CP-SAT timetable generator.
+                        </p>
+                        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary tg-btn-primary align-self-start">
+                            Open Admin Panel <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="tg-card h-100 p-4 d-flex flex-column">
+                        <div class="tg-icon-box mb-3">
+                            <i class="bi bi-person-workspace fs-4"></i>
+                        </div>
+                        <h2 class="h4 fw-semibold mb-2">Teacher Panel</h2>
+                        <p class="text-muted mb-4 flex-grow-1">
+                            View personal teaching schedules, assigned courses, room allocations,
+                            and manage weekly availability preferences.
+                        </p>
+                        <a href="{{ url_for('teacher.dashboard') }}" class="btn btn-outline-primary tg-btn-outline align-self-start">
+                            Open Teacher Panel <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

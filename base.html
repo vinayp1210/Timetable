@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title | default('Dashboard') }} — TimeTable Genie{% endblock %}</title>
+
+    <!-- Bootstrap 5 CSS (Local) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}">
+    <!-- Bootstrap Icons (Local) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <!-- TimeTable Genie Design System -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="tg-body">
+    {% block body %}
+    <div class="tg-app-shell">
+        {% include 'partials/navbar.html' %}
+
+        <div class="tg-workspace">
+            {% if nav_items is defined and nav_items %}
+                {% include 'partials/sidebar.html' %}
+            {% endif %}
+
+            <main class="tg-main-content" id="mainContent">
+                <div class="container-fluid px-3 px-md-4 py-4">
+                    {% block content %}{% endblock %}
+                </div>
+            </main>
+        </div>
+    </div>
+    {% endblock %}
+
+    <!-- Bootstrap 5 JS Bundle (Local) -->
+    <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

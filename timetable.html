@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="tg-page-title mb-1">Timetable Studio</h1>
+        <p class="text-muted mb-0">Generate conflict-free schedules with OR-Tools CP-SAT, edit periods, undo, and publish.</p>
+    </div>
+</div>
+
+<div id="ttAlert" class="alert d-none" role="alert"></div>
+
+<!-- Generator Form -->
+<div class="tg-card p-4 mb-4">
+    <h2 class="h5 fw-semibold mb-3">Generate New Timetable Draft (OR-Tools CP-SAT)</h2>
+    <form id="generateForm" class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label small fw-medium">Timetable Title</label>
+            <input type="text" class="form-control" id="ttTitle" placeholder="Odd Semester 2026" required>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label small fw-medium">Academic Year</label>
+            <input type="text" class="form-control" id="ttYear" placeholder="2026-2027" required>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label small fw-medium">Semester</label>
+            <select class="form-select" id="ttSemester">
+                <option value="odd">Odd</option>
+                <option value="even">Even</option>
+                <option value="summer">Summer</option>
+            </select>
+        </div>
+        <div class="col-12 col-md-3">
+            <button type="submit" class="btn btn-primary tg-btn-primary w-100" id="generateBtn">
+                <i class="bi bi-cpu me-1"></i>Generate Draft
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Version Controls & View Switcher -->
+<div class="tg-card p-4 mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+            <label class="form-label small fw-medium">Timetable Version</label>
+            <select class="form-select" id="versionSelect"></select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label small fw-medium">View By</label>
+            <select class="form-select" id="viewBySelect">
+                <option value="all">All Classes</option>
+                <option value="batch">Batch-wise</option>
+                <option value="faculty">Faculty-wise</option>
+                <option value="room">Room-wise</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-6 d-flex flex-wrap gap-2 justify-content-md-end">
+            <button type="button" class="btn btn-outline-secondary" id="undoBtn" disabled>
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Undo
+            </button>
+            <button type="button" class="btn btn-outline-primary tg-btn-outline" id="approveBtn" disabled>
+                <i class="bi bi-check2-circle me-1"></i>Approve
+            </button>
+            <button type="button" class="btn btn-primary tg-btn-primary" id="publishBtn" disabled>
+                <i class="bi bi-send-check me-1"></i>Publish
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Timetable Entries Table -->
+<div class="tg-card p-4">
+    <h2 class="h5 fw-semibold mb-3">Scheduled Periods</h2>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Period &amp; Time</th>
+                    <th>Batch</th>
+                    <th>Subject</th>
+                    <th>Faculty</th>
+                    <th>Room</th>
+                    <th>Lock</th>
+                    <th class="text-end">Edit</th>
+                </tr>
+            </thead>
+            <tbody id="ttEntriesBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Move / Edit Period Modal -->
+<div class="modal fade" id="moveModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="moveForm">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-semibold">Move Period (Hard-Constraint Checked)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="moveEntryId">
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">Target Day (1=Mon .. 7=Sun)</label>
+                        <input type="number" class="form-control" id="moveDay" min="1" max="7" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-medium">Target Period Number</label>
+                        <input type="number" class="form-control" id="movePeriod" min="1" max="12" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary tg-btn-primary">Validate &amp; Move</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_timetable.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="tg-page-title mb-1">Take Attendance</h1>
+    <p class="text-muted mb-0">Manual attendance (Present, Absent, Late, Leave) with OpenCV face recognition review.</p>
+</div>
+
+<div id="teacherAlert" class="alert d-none" role="alert"></div>
+
+<div class="tg-card p-4 mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-5">
+            <label class="form-label small fw-medium">Select Class Session</label>
+            <select class="form-select" id="attEntrySelect"></select>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label small fw-medium">Session Date</label>
+            <input type="date" class="form-control" id="attDateInput">
+        </div>
+        <div class="col-6 col-md-4">
+            <button type="button" class="btn btn-outline-primary tg-btn-outline w-100" id="loadRosterBtn">Load Roster</button>
+        </div>
+    </div>
+</div>
+
+<div class="tg-card p-4 mb-4">
+    <h2 class="h6 fw-semibold mb-2">OpenCV Face Recognition Assist (Teacher Review Required)</h2>
+    <form id="faceRecognizeForm" class="row g-2 align-items-center">
+        <div class="col-12 col-md-8">
+            <input type="file" class="form-control" id="facePhotoInput" accept="image/*" required>
+        </div>
+        <div class="col-12 col-md-4">
+            <button type="submit" class="btn btn-outline-primary tg-btn-outline w-100">
+                <i class="bi bi-camera me-1"></i>Scan &amp; Match Faces
+            </button>
+        </div>
+    </form>
+    <div id="faceMatchSummary" class="small text-muted mt-2"></div>
+</div>
+
+<div class="tg-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-semibold mb-0">Student Attendance Sheet</h2>
+        <button type="button" class="btn btn-primary tg-btn-primary" id="saveAttendanceBtn">Save Attendance</button>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Student ID</th><th>Name</th><th>Status</th><th>Remarks</th></tr></thead>
+            <tbody id="attRosterBody"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/teacher_portal.js') }}"></script>
+{% endblock %}

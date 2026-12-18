@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="tg-page-title mb-1">Leaves &amp; Proxy Classes</h1>
+    <p class="text-muted mb-0">Submit leave requests and respond to assigned proxy classes.</p>
+</div>
+
+<div id="teacherAlert" class="alert d-none" role="alert"></div>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-5">
+        <div class="tg-card p-4 mb-4">
+            <h2 class="h5 fw-semibold mb-3">Submit Leave Request</h2>
+            <form id="teacherLeaveForm">
+                <div class="mb-2">
+                    <label class="form-label small fw-medium">From Date</label>
+                    <input type="date" class="form-control" id="leaveStart" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-medium">To Date</label>
+                    <input type="date" class="form-control" id="leaveEnd" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-medium">Reason</label>
+                    <textarea class="form-control" id="leaveReason" rows="2" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary tg-btn-primary w-100">Submit Leave</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-12 col-lg-7">
+        <div class="tg-card p-4 mb-4">
+            <h2 class="h5 fw-semibold mb-3">My Leave Requests</h2>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Dates</th><th>Reason</th><th>Status</th></tr></thead>
+                    <tbody id="tLeavesBody"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="tg-card p-4">
+            <h2 class="h5 fw-semibold mb-3">Proxy Assignments</h2>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Date</th><th>Subject</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+                    <tbody id="tProxiesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/teacher_portal.js') }}"></script>
+{% endblock %}

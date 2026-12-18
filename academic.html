@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="tg-page-title mb-1">Academic Setup &amp; Faculty</h1>
+        <p class="text-muted mb-0">Manage subjects, classrooms &amp; labs, faculty qualifications, and batch curriculum.</p>
+    </div>
+</div>
+
+<div id="academicAlert" class="alert d-none" role="alert"></div>
+
+<ul class="nav nav-tabs mb-4" id="academicTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="subjects-tab" data-bs-toggle="tab" data-bs-target="#subjectsPane" type="button" role="tab">Subjects</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="rooms-tab" data-bs-toggle="tab" data-bs-target="#roomsPane" type="button" role="tab">Classrooms &amp; Labs</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="faculty-tab" data-bs-toggle="tab" data-bs-target="#facultyPane" type="button" role="tab">Faculty &amp; Workload</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="curriculum-tab" data-bs-toggle="tab" data-bs-target="#curriculumPane" type="button" role="tab">Batch Curriculum</button>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <!-- Subjects -->
+    <div class="tab-pane fade show active" id="subjectsPane" role="tabpanel">
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="tg-card p-4">
+                    <h2 class="h5 fw-semibold mb-3">Add Subject</h2>
+                    <form id="subjectForm">
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Subject Code</label>
+                            <input type="text" class="form-control" id="subjCode" placeholder="CS301" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Subject Name</label>
+                            <input type="text" class="form-control" id="subjName" placeholder="Algorithms" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Department</label>
+                            <input type="text" class="form-control" id="subjDept" placeholder="Computer Science" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Weekly Hours</label>
+                            <input type="number" class="form-control" id="subjHours" value="4" min="1" max="20" required>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="subjLab">
+                            <label class="form-check-label small" for="subjLab">Requires Laboratory</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary tg-btn-primary w-100">Save Subject</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-12 col-lg-8">
+                <div class="tg-card p-4">
+                    <h2 class="h5 fw-semibold mb-3">Subjects</h2>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead><tr><th>Code</th><th>Name</th><th>Dept</th><th>Hrs/Wk</th><th>Lab</th><th class="text-end">Action</th></tr></thead>
+                            <tbody id="subjectsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rooms & Labs -->
+    <div class="tab-pane fade" id="roomsPane" role="tabpanel">
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="tg-card p-4">
+                    <h2 class="h5 fw-semibold mb-3">Add Room / Lab</h2>
+                    <form id="roomForm">
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Room Code</label>
+                            <input type="text" class="form-control" id="roomCode" placeholder="R-101" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Room Name</label>
+                            <input type="text" class="form-control" id="roomName" placeholder="Lecture Hall 101" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Type</label>
+                            <select class="form-select" id="roomType">
+                                <option value="classroom">Classroom</option>
+                                <option value="lab">Lab</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-medium">Capacity</label>
+                            <input type="number" class="form-control" id="roomCap" value="60" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary tg-btn-primary w-100">Save Room</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-12 col-lg-8">
+                <div class="tg-card p-4">
+                    <h2 class="h5 fw-semibold mb-3">Rooms &amp; Labs</h2>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Capacity</th><th class="text-end">Action</th></tr></thead>
+                            <tbody id="roomsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Faculty -->
+    <div class="tab-pane fade" id="facultyPane" role="tabpanel">
+        <div class="tg-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-semibold mb-0">Faculty Profiles, Qualifications &amp; Workload</h2>
+                <a href="{{ url_for('admin.users') }}" class="btn btn-sm btn-outline-primary tg-btn-outline">Add Faculty Account</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Code</th><th>Name</th><th>Department</th><th>Max Hrs/Wk</th><th>Qualifications</th><th class="text-end">Action</th></tr></thead>
+                    <tbody id="facultyTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Batch Curriculum -->
+    <div class="tab-pane fade" id="curriculumPane" role="tabpanel">
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <div class="tg-card p-4">
+                    <h2 class="h5 fw-semibold mb-3">Assign Subject to Batch</h2>
+                    <form id="curriculumForm">
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Batch</label>
+                            <select class="form-select" id="currBatch" required></select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Subject</label>
+                            <select class="form-select" id="currSubject" required></select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-medium">Preferred Faculty (Optional)</label>
+                            <select class="form-select" id="currFaculty"><option value="">Auto-assign by solver</option></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-medium">Weekly Hours Override</label>
+                            <input type="number" class="form-control" id="currHours" min="1" max="20" placeholder="Default from subject">
+                        </div>
+                        <button type="submit" class="btn btn-primary tg-btn-primary w-100">Save Mapping</button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-12 col-lg-8">
+                <div class="tg-card p-4">
+                    <h2 class="h5 fw-semibold mb-3">Batch Curriculum Mappings</h2>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead><tr><th>Batch</th><th>Subject</th><th>Faculty</th><th>Hours</th><th class="text-end">Action</th></tr></thead>
+                            <tbody id="curriculumTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_academic.js') }}"></script>
+{% endblock %}

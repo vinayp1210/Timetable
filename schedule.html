@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="tg-page-title mb-1">My Timetable &amp; Free Periods</h1>
+    <p class="text-muted mb-0">Published weekly classes, classrooms, batches, and available free periods.</p>
+</div>
+
+<div id="teacherAlert" class="alert d-none" role="alert"></div>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-8">
+        <div class="tg-card p-4 h-100">
+            <h2 class="h5 fw-semibold mb-3">Weekly Teaching Schedule</h2>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Batch</th><th>Room</th></tr></thead>
+                    <tbody id="tScheduleBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-4">
+        <div class="tg-card p-4 h-100">
+            <h2 class="h5 fw-semibold mb-3">Free Periods</h2>
+            <div id="tFreePeriodsList" class="list-group list-group-flush small"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/teacher_portal.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,443 @@
+/* ==========================================================================
+   TimeTable Genie — Blue & White Design System
+   Primary Blue: #1769D2 | Background: #F3F6FA | Text: #172B4D
+   Includes self-contained layout, form, button, and table fallbacks.
+   ========================================================================== */
+
+:root {
+    --tg-primary: #1769D2;
+    --tg-primary-hover: #1256AD;
+    --tg-primary-soft: rgba(23, 105, 210, 0.1);
+    --tg-bg: #F3F6FA;
+    --tg-surface: #FFFFFF;
+    --tg-text: #172B4D;
+    --tg-text-muted: #5E6C84;
+    --tg-border: #DFE5EF;
+    --tg-sidebar-width: 260px;
+    --tg-navbar-height: 64px;
+    --tg-radius: 0.75rem;
+    --tg-shadow-sm: 0 1px 3px rgba(23, 43, 77, 0.06), 0 1px 2px rgba(23, 43, 77, 0.04);
+    --tg-shadow-md: 0 8px 24px rgba(23, 43, 77, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.tg-body {
+    background-color: var(--tg-bg);
+    color: var(--tg-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.tg-app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--tg-bg);
+}
+
+/* Top Navbar */
+.tg-navbar {
+    min-height: var(--tg-navbar-height);
+    background-color: var(--tg-surface);
+    border-bottom: 1px solid var(--tg-border);
+    box-shadow: var(--tg-shadow-sm);
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.tg-navbar > .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.tg-brand {
+    color: var(--tg-text);
+    font-weight: 700;
+    font-size: 1.125rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.tg-brand:hover {
+    color: var(--tg-primary);
+}
+
+.tg-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #1769D2 0%, #2B7DE9 100%);
+    color: #FFFFFF;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 6px rgba(23, 105, 210, 0.25);
+}
+
+.tg-brand-mark-sm {
+    width: 30px;
+    height: 30px;
+    font-size: 0.95rem;
+}
+
+.tg-nav-toggle {
+    color: var(--tg-text);
+    background: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+}
+
+.tg-nav-toggle:hover,
+.tg-nav-toggle:focus {
+    background-color: var(--tg-primary-soft);
+    color: var(--tg-primary);
+    border-color: var(--tg-primary);
+}
+
+.tg-role-badge {
+    background-color: var(--tg-primary-soft);
+    color: var(--tg-primary);
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+}
+
+.tg-switch-btn {
+    color: var(--tg-text);
+    background-color: var(--tg-bg);
+    border: 1px solid var(--tg-border);
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tg-switch-btn:hover {
+    background-color: var(--tg-primary-soft);
+    color: var(--tg-primary);
+    border-color: var(--tg-primary);
+}
+
+/* Workspace & Sidebar */
+.tg-workspace {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: calc(100vh - var(--tg-navbar-height));
+}
+
+.tg-sidebar {
+    background-color: var(--tg-surface);
+    border-right: 1px solid var(--tg-border);
+}
+
+@media (min-width: 992px) {
+    .tg-sidebar {
+        width: var(--tg-sidebar-width);
+        flex: 0 0 var(--tg-sidebar-width);
+        position: sticky;
+        top: var(--tg-navbar-height);
+        height: calc(100vh - var(--tg-navbar-height));
+        overflow-y: auto;
+    }
+}
+
+.tg-sidebar-heading {
+    color: var(--tg-text-muted);
+    letter-spacing: 0.05em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tg-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.5rem;
+    color: var(--tg-text);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.tg-sidebar-link:hover {
+    background-color: var(--tg-primary-soft);
+    color: var(--tg-primary);
+}
+
+.tg-sidebar-link.active {
+    background-color: var(--tg-primary);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(23, 105, 210, 0.25);
+}
+
+.tg-sidebar-icon {
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.tg-sidebar-footer-card {
+    background-color: var(--tg-bg);
+    border: 1px solid var(--tg-border);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.75rem;
+}
+
+/* Main Content */
+.tg-main-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: linear-gradient(180deg, #EDF2F9 0%, var(--tg-bg) 180px);
+}
+
+.tg-main-content > .container-fluid {
+    padding: 1.5rem 1.5rem;
+}
+
+.tg-page-title {
+    color: var(--tg-text);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+    margin: 0 0 0.25rem 0;
+}
+
+.tg-lead {
+    color: var(--tg-text-muted);
+    font-size: 1.025rem;
+}
+
+/* Login Page Enhancement */
+.tg-login-wrapper {
+    min-height: calc(100vh - var(--tg-navbar-height) - 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+}
+
+.tg-login-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-top: 4px solid var(--tg-primary);
+    border-radius: var(--tg-radius);
+    box-shadow: var(--tg-shadow-md);
+    padding: 2.25rem 2rem;
+}
+
+/* Cards & Surfaces */
+.tg-card {
+    background-color: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-radius: var(--tg-radius);
+    box-shadow: var(--tg-shadow-sm);
+    padding: 1.25rem;
+}
+
+.tg-stat-card {
+    border-top: 3px solid var(--tg-primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tg-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--tg-shadow-md);
+}
+
+.tg-soft-badge {
+    display: inline-block;
+    background-color: var(--tg-primary-soft);
+    color: var(--tg-primary);
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.5rem;
+}
+
+.tg-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 0.75rem;
+    background-color: var(--tg-primary-soft);
+    color: var(--tg-primary);
+}
+
+.tg-stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--tg-text);
+    line-height: 1.2;
+}
+
+.tg-stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 0.5rem;
+    background-color: var(--tg-primary-soft);
+    color: var(--tg-primary);
+    font-size: 1.15rem;
+}
+
+/* Form Controls & Buttons */
+.form-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--tg-text);
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.form-control,
+.form-select {
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--tg-text);
+    background-color: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-radius: 0.5rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--tg-primary);
+    box-shadow: 0 0 0 0.2rem rgba(23, 105, 210, 0.18);
+}
+
+.tg-btn-primary {
+    background-color: var(--tg-primary);
+    border: 1px solid var(--tg-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.tg-btn-primary:hover,
+.tg-btn-primary:focus {
+    background-color: var(--tg-primary-hover);
+    border-color: var(--tg-primary-hover);
+    color: #FFFFFF;
+}
+
+.tg-btn-outline {
+    background-color: transparent;
+    color: var(--tg-primary);
+    border: 1px solid var(--tg-primary);
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tg-btn-outline:hover,
+.tg-btn-outline:focus {
+    background-color: var(--tg-primary);
+    border-color: var(--tg-primary);
+    color: #FFFFFF;
+}
+
+/* Tables & Tabs */
+.table thead th,
+.tg-schedule-table thead th {
+    background-color: var(--tg-bg);
+    color: var(--tg-text);
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--tg-border);
+}
+
+.nav-tabs {
+    border-bottom: 1px solid var(--tg-border);
+}
+
+.nav-tabs .nav-link {
+    color: var(--tg-text-muted);
+    font-weight: 500;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.6rem 1rem;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--tg-primary);
+    background-color: transparent;
+    border-bottom: 2px solid var(--tg-primary);
+    font-weight: 600;
+}
+
+/* Minimal Bootstrap Utility Fallbacks if CDN is blocked */
+.d-none { display: none !important; }
+.text-center { text-align: center; }
+.text-muted { color: var(--tg-text-muted) !important; }
+.w-100 { width: 100%; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+
+/* Responsive adjustments for tablet & mobile (320px - 991px) */
+@media (max-width: 767.98px) {
+    .tg-brand-name {
+        font-size: 1rem;
+    }
+
+    .tg-role-badge {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.6rem;
+    }
+
+    .tg-login-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .tg-main-content > .container-fluid {
+        padding: 1rem 0.875rem;
+    }
+}

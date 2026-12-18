@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h1 class="tg-page-title mb-1">Teacher Dashboard</h1>
+        <p class="text-muted mb-0">Personal timetable, assigned subjects, free periods, proxies, and notifications.</p>
+    </div>
+    <div>
+        <a href="{{ url_for('teacher.attendance') }}" class="btn btn-primary tg-btn-primary">
+            <i class="bi bi-check2-square me-1"></i>Take Attendance
+        </a>
+    </div>
+</div>
+
+<div id="teacherAlert" class="alert d-none" role="alert"></div>
+
+<div class="row g-3 g-md-4 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="tg-card tg-stat-card p-3 p-md-4 h-100">
+            <div class="text-muted small fw-medium mb-1">Weekly Classes</div>
+            <div class="tg-stat-value" id="tStatClasses">0</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="tg-card tg-stat-card p-3 p-md-4 h-100">
+            <div class="text-muted small fw-medium mb-1">Free Periods</div>
+            <div class="tg-stat-value" id="tStatFree">0</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="tg-card tg-stat-card p-3 p-md-4 h-100">
+            <div class="text-muted small fw-medium mb-1">Assigned Subjects</div>
+            <div class="tg-stat-value" id="tStatSubjects">0</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="tg-card tg-stat-card p-3 p-md-4 h-100">
+            <div class="text-muted small fw-medium mb-1">Proxy Classes</div>
+            <div class="tg-stat-value" id="tStatProxies">0</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-7">
+        <div class="tg-card p-4 h-100">
+            <h2 class="h5 fw-semibold mb-3">My Published Schedule</h2>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Batch</th><th>Room</th></tr></thead>
+                    <tbody id="tScheduleBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-5">
+        <div class="tg-card p-4 h-100">
+            <h2 class="h5 fw-semibold mb-3">Notifications</h2>
+            <div id="tNotificationsList" class="list-group list-group-flush"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/teacher_portal.js') }}"></script>
+{% endblock %}

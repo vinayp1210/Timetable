@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="tg-page-title mb-1">Availability Preferences</h1>
+    <p class="text-muted mb-0">Specify unavailable time slots (e.g. day=1, period=1) for timetable generation.</p>
+</div>
+
+<div id="teacherAlert" class="alert d-none" role="alert"></div>
+
+<div class="tg-card p-4" style="max-width: 640px;">
+    <form id="availabilityForm">
+        <div class="mb-3">
+            <label for="unavailJson" class="form-label small fw-medium">Unavailable Slots JSON (day 1..5 -> [period numbers])</label>
+            <textarea class="form-control font-monospace" id="unavailJson" rows="5">{"1": [], "2": [], "3": [], "4": [], "5": []}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary tg-btn-primary">Save Availability</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/teacher_portal.js') }}"></script>
+{% endblock %}

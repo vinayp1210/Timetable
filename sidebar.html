@@ -1,0 +1,51 @@
+<aside
+    class="tg-sidebar offcanvas-lg offcanvas-start"
+    tabindex="-1"
+    id="appSidebar"
+    aria-labelledby="appSidebarLabel"
+>
+    <div class="offcanvas-header d-lg-none border-bottom">
+        <div class="d-flex align-items-center gap-2">
+            <span class="tg-brand-mark tg-brand-mark-sm" aria-hidden="true">
+                <i class="bi bi-calendar2-week"></i>
+            </span>
+            <h5 class="offcanvas-title fw-semibold mb-0" id="appSidebarLabel">
+                {{ role_label | default('Navigation') }}
+            </h5>
+        </div>
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            data-bs-target="#appSidebar"
+            aria-label="Close navigation menu"
+        ></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column p-3">
+        <div class="tg-sidebar-heading text-uppercase small fw-semibold mb-2 px-2">
+            {{ 'Administration' if role == 'admin' else 'Faculty Workspace' }}
+        </div>
+
+        <nav class="nav flex-column gap-1" aria-label="{{ role_label | default('Sidebar') }} navigation">
+            {% for item in nav_items %}
+            {% set href = url_for(item.endpoint, section_id=item.section) if item.section is defined else url_for(item.endpoint) %}
+            <a
+                href="{{ href }}"
+                class="nav-link tg-sidebar-link {{ 'active' if active_page == item.id else '' }}"
+                {% if active_page == item.id %}aria-current="page"{% endif %}
+            >
+                <i class="bi {{ item.icon }} tg-sidebar-icon"></i>
+                <span>{{ item.label }}</span>
+            </a>
+            {% endfor %}
+        </nav>
+
+        <div class="mt-auto pt-3 border-top">
+            <div class="tg-sidebar-footer-card p-2 rounded-2">
+                <div class="small fw-semibold">Stage 3 Auth Active</div>
+                <div class="text-muted small">Supabase Role Guard</div>
+            </div>
+        </div>
+    </div>
+</aside>
